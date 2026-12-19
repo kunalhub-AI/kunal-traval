@@ -70,6 +70,7 @@ export interface Destination {
   tagline: string;
   description: string;
   image: string;
+  bannerImage: string;
   gallery: string[];
   rating: number;
   reviewCount: number;

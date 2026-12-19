@@ -8,6 +8,7 @@ import type {
   TravellerType,
 } from '../types/travel';
 import { CATEGORIES } from './categories';
+import { DESTINATION_IMAGES } from './destinationImages';
 
 interface RawDestination {
   name: string;
@@ -387,14 +388,21 @@ function buildTransports(state: string): TransportOption[] {
 
 export const DESTINATIONS: Destination[] = RAW_DESTINATIONS.map((raw, index) => {
   const catMeta = CATEGORIES.find((c) => c.id === raw.categoryId)!;
+  const id = `${slugify(raw.name)}-${raw.categoryId}`;
+  const imgSet = DESTINATION_IMAGES[id];
   const images = CATEGORY_IMAGES[raw.categoryId];
-  const img = raw.image || images[index % images.length];
+  const cardImg = imgSet?.card || raw.image || images[index % images.length];
+  const bannerImg = imgSet?.banner || images[(index + 1) % images.length];
+  const galleryImgs =
+    imgSet?.gallery && imgSet.gallery.length > 0
+      ? imgSet.gallery
+      : [cardImg, bannerImg, images[(index + 2) % images.length]];
   const days = raw.durationDays ?? 3;
   const bookingPrice = raw.bookingPrice ?? 8999;
   const planningPrice = raw.planningPrice ?? 999;
 
   return {
-    id: `${slugify(raw.name)}-${raw.categoryId}`,
+    id,
     name: raw.name,
     state: raw.state,
     categoryId: raw.categoryId,
@@ -403,8 +411,9 @@ export const DESTINATIONS: Destination[] = RAW_DESTINATIONS.map((raw, index) => 
       raw.tagline ||
       `Curated ${catMeta.shortName.toLowerCase()} expedition in ${raw.state} with private stays & local guides.`,
     description: `${raw.name} in ${raw.state} is one of India's most sought-after ${catMeta.shortName.toLowerCase()} destinations. Kunal's Travel crafts seamless journeys here with vetted accommodations, transparent sample pricing, local storytellers, and flexible custom planning for families, couples, groups, and solo explorers.`,
-    image: img,
-    gallery: [img, images[(index + 1) % images.length], images[(index + 2) % images.length]],
+    image: cardImg,
+    bannerImage: bannerImg,
+    gallery: galleryImgs,
     rating: Number((4.6 + ((index % 4) * 0.1)).toFixed(1)),
     reviewCount: 42 + ((index * 17) % 240),
     durationDays: days,

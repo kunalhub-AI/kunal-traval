@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   BedDouble,
   Calendar,
@@ -124,7 +125,12 @@ export const BookingModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6">
-      <div className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-amber-500/30 bg-[#101319] shadow-2xl">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94, y: 24, rotateX: -6 }}
+        animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
+        className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-amber-500/35 bg-[#101319]/95 shadow-[0_30px_90px_-15px_rgba(245,158,11,0.28)] backdrop-blur-xl"
+      >
         {/* Header */}
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#101319]/95 px-6 py-4 backdrop-blur-md">
           <div>
@@ -511,7 +517,7 @@ export const BookingModal: React.FC = () => {
             </div>
           </form>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 };

@@ -22,7 +22,7 @@ export const Navbar: React.FC = () => {
     path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#090a0d]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-amber-500/15 bg-[#090a0d]/80 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.9)] backdrop-blur-2xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand Logo matching reference */}
         <Link to="/" className="group flex items-center gap-2.5">
@@ -40,10 +40,10 @@ export const Navbar: React.FC = () => {
             <Link
               key={link.to}
               to={link.to}
-              className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition ${
+              className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition duration-200 hover:-translate-y-0.5 ${
                 isActive(link.to)
-                  ? 'text-amber-400 bg-amber-500/10'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  ? 'border border-amber-500/40 bg-amber-500/15 text-amber-400 shadow-md shadow-amber-500/10'
+                  : 'text-slate-300 hover:bg-white/5 hover:text-white'
               }`}
             >
               {link.icon && <link.icon className="h-3.5 w-3.5" />}

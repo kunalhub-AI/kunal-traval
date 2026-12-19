@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   Calendar,
   Car,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Hotel,
   MapPin,
@@ -15,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useTravel } from '../context/TravelContext';
 import { DestinationCard } from '../components/DestinationCard';
+import { DestinationImage } from '../components/DestinationImage';
 import type { TravellerType } from '../types/travel';
 
 export const DestinationDetailPage: React.FC = () => {
@@ -30,6 +34,7 @@ export const DestinationDetailPage: React.FC = () => {
 
   const destination = destinations.find((d) => d.id === id);
 
+  const [activeSlide, setActiveSlide] = useState(0);
   const [revAuthor, setRevAuthor] = useState('');
   const [revCity, setRevCity] = useState('');
   const [revType, setRevType] = useState<TravellerType>('Family');
@@ -49,12 +54,14 @@ export const DestinationDetailPage: React.FC = () => {
           to="/destinations"
           className="mt-6 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-black"
         >
-          Browse All 150 Destinations
+          Browse All Destinations
         </Link>
       </div>
     );
   }
 
+  const gallery = destination.gallery.length > 0 ? destination.gallery : [destination.bannerImage];
+  const safeSlide = activeSlide % gallery.length;
   const isCompared = compareList.some((d) => d.id === destination.id);
   const related = destinations
     .filter((d) => d.id !== destination.id && d.categoryId === destination.categoryId)
@@ -86,20 +93,23 @@ export const DestinationDetailPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#090a0d] pb-20">
-      {/* Hero Banner */}
-      <div className="relative h-[420px] w-full overflow-hidden sm:h-[480px]">
-        <img
-          src={destination.image}
-          alt={destination.name}
+      {/* Full-Screen Cinematic Hero Banner (Uses separate bannerImage) */}
+      <div className="relative h-[440px] w-full overflow-hidden sm:h-[520px]">
+        <DestinationImage
+          src={destination.bannerImage}
+          alt={`${destination.name} Banner`}
+          destinationName={destination.name}
+          stateName={destination.state}
+          loading="eager"
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090a0d] via-black/55 to-black/30" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090a0d] via-black/55 to-black/30" />
 
         <div className="absolute inset-0 mx-auto flex max-w-7xl flex-col justify-between px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <Link
               to="/destinations"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/60 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md hover:border-amber-500"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/60 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md transition hover:border-amber-500"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Destinations
@@ -118,11 +128,16 @@ export const DestinationDetailPage: React.FC = () => {
             </button>
           </div>
 
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 28, rotateX: -10 }}
+            animate={{ opacity: 1, y: 0, rotateX: 0 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+            className="perspective-1000"
+          >
             <span className="inline-block rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300 backdrop-blur-md">
               {destination.categoryName}
             </span>
-            <h1 className="mt-3 text-3xl font-extrabold text-white sm:text-5xl">
+            <h1 className="mt-3 text-3xl font-extrabold text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
               {destination.name}
             </h1>
             <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-slate-200">
@@ -140,20 +155,89 @@ export const DestinationDetailPage: React.FC = () => {
               </span>
               <span className="flex items-center gap-1.5 font-semibold">
                 <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                {destination.rating} ({destination.reviewCount} demo reviews)
+                {destination.rating} ({destination.reviewCount} reviews)
               </span>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       {/* Main Content */}
       <div className="mx-auto mt-8 grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Column */}
-        <div className="space-y-10 lg:col-span-8">
-          {/* Overview & Highlights */}
+        <div className="space-y-8 lg:col-span-8">
+          {/* Interactive 3D Photo Carousel */}
+          <section className="rounded-2xl border border-white/10 bg-[#12151c] p-5">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-lg font-bold text-white">3D Destination Gallery</h2>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveSlide((prev) => (prev - 1 + gallery.length) % gallery.length)}
+                  aria-label="Previous photo"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:border-amber-500 hover:text-amber-400"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <span className="text-xs font-mono text-slate-400">
+                  {safeSlide + 1} / {gallery.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveSlide((prev) => (prev + 1) % gallery.length)}
+                  aria-label="Next photo"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:border-amber-500 hover:text-amber-400"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="perspective-1000 relative h-64 overflow-hidden rounded-2xl border border-white/10 sm:h-80">
+              <motion.div
+                key={safeSlide}
+                initial={{ opacity: 0.4, scale: 0.96, rotateY: 6 }}
+                animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                transition={{ duration: 0.45 }}
+                className="h-full w-full"
+              >
+                <DestinationImage
+                  src={gallery[safeSlide]}
+                  alt={`${destination.name} view ${safeSlide + 1}`}
+                  destinationName={destination.name}
+                  stateName={destination.state}
+                  className="h-full w-full object-cover"
+                />
+              </motion.div>
+            </div>
+
+            <div className="mt-3 grid grid-cols-4 gap-2.5">
+              {gallery.map((imgUrl, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  className={`h-16 overflow-hidden rounded-xl border transition ${
+                    safeSlide === idx
+                      ? 'border-amber-500 ring-2 ring-amber-500/40'
+                      : 'border-white/10 opacity-65 hover:opacity-100'
+                  }`}
+                >
+                  <DestinationImage
+                    src={imgUrl}
+                    alt={`${destination.name} thumb ${idx + 1}`}
+                    destinationName={destination.name}
+                    stateName={destination.state}
+                    className="h-full w-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          </section>
+
+          {/* Overview & Things to Do */}
           <section className="rounded-2xl border border-white/10 bg-[#12151c] p-6">
-            <h2 className="text-xl font-bold text-white">Destination Overview</h2>
+            <h2 className="text-xl font-bold text-white">Overview &amp; Attractions</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
               {destination.description}
             </p>
@@ -199,7 +283,7 @@ export const DestinationDetailPage: React.FC = () => {
             <div className="rounded-2xl border border-white/10 bg-[#12151c] p-6">
               <h2 className="flex items-center gap-2 text-lg font-bold text-white">
                 <Hotel className="h-5 w-5 text-amber-400" />
-                Hotel &amp; Stay Options
+                Hotels &amp; Accommodation
               </h2>
               <div className="mt-4 space-y-3">
                 {destination.hotelOptions.map((h) => (
@@ -257,6 +341,24 @@ export const DestinationDetailPage: React.FC = () => {
             </div>
           </section>
 
+          {/* Interactive Location Map */}
+          <section className="rounded-2xl border border-white/10 bg-[#12151c] p-6">
+            <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-white">
+              <MapPin className="h-5 w-5 text-amber-400" />
+              Location Map — {destination.name}, {destination.state}
+            </h2>
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0a0c10]">
+              <iframe
+                title={`Map of ${destination.name}`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(
+                  `${destination.name}, ${destination.state}, India`
+                )}&output=embed`}
+                loading="lazy"
+                className="h-64 w-full border-0 opacity-90"
+              />
+            </div>
+          </section>
+
           {/* Reviews & Write Review */}
           <section className="rounded-2xl border border-white/10 bg-[#12151c] p-6">
             <h2 className="text-xl font-bold text-white">Traveller Reviews (Demo)</h2>
@@ -282,7 +384,7 @@ export const DestinationDetailPage: React.FC = () => {
               onSubmit={handleReviewSubmit}
               className="mt-6 space-y-3 rounded-xl border border-white/10 bg-[#0a0c10] p-4"
             >
-              <h3 className="text-sm font-bold text-white">Leave a Demo Review</h3>
+              <h3 className="text-sm font-bold text-white">Leave a Review</h3>
               <div className="grid gap-3 sm:grid-cols-3">
                 <input
                   type="text"
@@ -378,7 +480,7 @@ export const DestinationDetailPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openBookingModal(destination, 'Full Tour Booking')}
-                className="mt-4 w-full rounded-xl bg-amber-500 py-3 text-sm font-bold text-black transition hover:bg-amber-400"
+                className="mt-4 w-full rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 py-3 text-sm font-extrabold text-black shadow-lg shadow-amber-500/20 transition hover:brightness-110"
               >
                 Book Full Tour
               </button>

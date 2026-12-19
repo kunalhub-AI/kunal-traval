@@ -1,125 +1,159 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Calendar, MapPin, Scale, Star } from 'lucide-react';
 import type { Destination } from '../types/travel';
 import { useTravel } from '../context/TravelContext';
+import { DestinationImage } from './DestinationImage';
 
 interface Props {
   destination: Destination;
 }
 
-const FALLBACK_IMG =
-  'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=80';
-
 export const DestinationCard: React.FC<Props> = ({ destination }) => {
   const { compareList, toggleCompare, openBookingModal } = useTravel();
   const isCompared = compareList.some((d) => d.id === destination.id);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = cardRef.current;
+    if (!el || window.innerWidth < 768) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const ry = (x - 0.5) * 14;
+    const rx = (0.5 - y) * 12;
+    setTilt({ rx, ry, gx: x * 100, gy: y * 100, active: true });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+  };
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#12151c] transition duration-300 hover:-translate-y-1 hover:border-amber-500/45 hover:shadow-2xl hover:shadow-amber-500/10">
-      {/* Image */}
-      <div className="relative h-52 w-full overflow-hidden bg-slate-900">
-        <img
-          src={destination.image}
-          alt={`${destination.name} - ${destination.state}`}
-          loading="lazy"
-          onError={(e) => {
-            (e.currentTarget as HTMLImageElement).src = FALLBACK_IMG;
+    <div className="perspective-1000 h-full">
+      <div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          transform: tilt.active
+            ? `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(-6px)`
+            : 'rotateX(0deg) rotateY(0deg) translateY(0px)',
+          transition: tilt.active ? 'transform 120ms ease-out' : 'transform 450ms cubic-bezier(0.22,1,0.36,1)',
+        }}
+        className="preserve-3d card-3d-shadow group relative flex h-full flex-col overflow-hidden rounded-2xl bg-[#12151c]"
+      >
+        {/* Dynamic 3D Specular Light Glare */}
+        <div
+          className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{
+            background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(245, 158, 11, 0.16), transparent 55%)`,
           }}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#12151c] via-black/20 to-transparent" />
 
-        {/* Top badges */}
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-          <span className="rounded-full border border-white/15 bg-black/65 px-2.5 py-1 text-[11px] font-medium text-amber-300 backdrop-blur-md">
-            {destination.categoryName.split('&')[0].trim()}
-          </span>
-          <span className="flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-md">
-            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-            {destination.rating}
-          </span>
-        </div>
+        {/* Image Container */}
+        <div className="relative h-56 w-full overflow-hidden bg-slate-900">
+          <DestinationImage
+            src={destination.image}
+            alt={`${destination.name} - ${destination.state}`}
+            destinationName={destination.name}
+            stateName={destination.state}
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12151c] via-black/25 to-transparent" />
 
-        {/* Bottom location */}
-        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200">
-          <span className="flex items-center gap-1 font-medium">
-            <MapPin className="h-3.5 w-3.5 text-amber-400" />
-            {destination.state}
-          </span>
-          <span className="flex items-center gap-1 rounded-md bg-black/60 px-2 py-0.5 text-[11px] text-slate-200">
-            <Calendar className="h-3 w-3 text-amber-400" />
-            {destination.durationDays}D / {Math.max(1, destination.durationDays - 1)}N
-          </span>
-        </div>
-      </div>
-
-      {/* Body */}
-      <div className="flex flex-1 flex-col p-5">
-        <div className="mb-2 flex items-start justify-between gap-2">
-          <Link
-            to={`/destinations/${destination.id}`}
-            className="text-lg font-bold text-white transition group-hover:text-amber-400"
-          >
-            {destination.name}
-          </Link>
-          <button
-            type="button"
-            onClick={() => toggleCompare(destination)}
-            title={isCompared ? 'Remove from comparison' : 'Add to compare'}
-            className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
-              isCompared
-                ? 'border-amber-500 bg-amber-500 text-black'
-                : 'border-white/15 bg-white/5 text-slate-300 hover:border-amber-500/50 hover:text-amber-400'
-            }`}
-          >
-            <Scale className="h-3 w-3" />
-            {isCompared ? 'Added' : 'Compare'}
-          </button>
-        </div>
-
-        <p className="mb-4 line-clamp-2 text-xs leading-relaxed text-slate-400">
-          {destination.tagline}
-        </p>
-
-        {/* Separate Booking vs Trip-Planning Prices */}
-        <div className="mt-auto grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-[#0b0d12] p-3">
-          <div>
-            <p className="text-[10px] uppercase tracking-wider text-slate-400">
-              Tour Booking (Demo)
-            </p>
-            <p className="text-sm font-bold text-white">
-              ₹{destination.bookingPrice.toLocaleString('en-IN')}
-              <span className="text-[10px] font-normal text-slate-400">/person</span>
-            </p>
+          {/* Top Floating Badges */}
+          <div className="translate-z-6 absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
+            <span className="rounded-full border border-white/15 bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-amber-300 backdrop-blur-md">
+              {destination.categoryName.split('&')[0].trim()}
+            </span>
+            <span className="flex items-center gap-1 rounded-full border border-white/10 bg-black/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-md">
+              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+              {destination.rating}
+            </span>
           </div>
-          <div className="border-l border-white/10 pl-2.5">
-            <p className="text-[10px] uppercase tracking-wider text-amber-400/90">
-              Trip Planning
-            </p>
-            <p className="text-sm font-bold text-amber-400">
-              ₹{destination.planningPrice.toLocaleString('en-IN')}
-              <span className="text-[10px] font-normal text-slate-400">/plan</span>
-            </p>
+
+          {/* Floating Glass Location Strip */}
+          <div className="translate-z-12 absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between rounded-xl border border-white/10 bg-black/55 px-3 py-1.5 text-xs text-slate-100 backdrop-blur-md">
+            <span className="flex items-center gap-1 truncate font-medium">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+              <span className="truncate">{destination.state}</span>
+            </span>
+            <span className="flex shrink-0 items-center gap-1 text-[11px] text-amber-300">
+              <Calendar className="h-3 w-3" />
+              {destination.durationDays}D/{Math.max(1, destination.durationDays - 1)}N
+            </span>
           </div>
         </div>
 
-        {/* Actions */}
-        <div className="mt-4 flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => openBookingModal(destination, 'Full Tour Booking')}
-            className="flex-1 rounded-xl bg-amber-500 px-3 py-2.5 text-xs font-bold text-black transition hover:bg-amber-400"
-          >
-            Book / Plan Trip
-          </button>
-          <Link
-            to={`/destinations/${destination.id}`}
-            className="inline-flex items-center justify-center gap-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-semibold text-white transition hover:border-amber-500/50 hover:text-amber-400"
-          >
-            Details
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+        {/* Body */}
+        <div className="relative z-10 flex flex-1 flex-col p-5">
+          <div className="mb-2 flex items-start justify-between gap-2">
+            <Link
+              to={`/destinations/${destination.id}`}
+              className="text-lg font-extrabold text-white transition group-hover:text-amber-400"
+            >
+              {destination.name}
+            </Link>
+            <button
+              type="button"
+              onClick={() => toggleCompare(destination)}
+              title={isCompared ? 'Remove from comparison' : 'Add to compare'}
+              className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+                isCompared
+                  ? 'border-amber-500 bg-amber-500 text-black'
+                  : 'border-white/15 bg-white/5 text-slate-300 hover:border-amber-500/50 hover:text-amber-400'
+              }`}
+            >
+              <Scale className="h-3 w-3" />
+              {isCompared ? 'Added' : 'Compare'}
+            </button>
+          </div>
+
+          <p className="mb-4 line-clamp-2 text-xs leading-relaxed text-slate-400">
+            {destination.tagline}
+          </p>
+
+          {/* Glass Pricing Panel */}
+          <div className="mt-auto grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-[#0b0d12]/90 p-3 backdrop-blur-md">
+            <div>
+              <p className="text-[10px] uppercase tracking-wider text-slate-400">
+                Tour Booking
+              </p>
+              <p className="text-sm font-bold text-white">
+                ₹{destination.bookingPrice.toLocaleString('en-IN')}
+                <span className="text-[10px] font-normal text-slate-400">/person</span>
+              </p>
+            </div>
+            <div className="border-l border-white/10 pl-2.5">
+              <p className="text-[10px] uppercase tracking-wider text-amber-400/90">
+                Trip Planning
+              </p>
+              <p className="text-sm font-bold text-amber-400">
+                ₹{destination.planningPrice.toLocaleString('en-IN')}
+                <span className="text-[10px] font-normal text-slate-400">/plan</span>
+              </p>
+            </div>
+          </div>
+
+          {/* 3D Depth Action Buttons */}
+          <div className="mt-4 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => openBookingModal(destination, 'Full Tour Booking')}
+              className="flex-1 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 px-3 py-2.5 text-xs font-extrabold text-black shadow-lg shadow-amber-500/20 transition hover:brightness-110"
+            >
+              Book / Plan Trip
+            </button>
+            <Link
+              to={`/destinations/${destination.id}`}
+              className="inline-flex items-center justify-center gap-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-semibold text-white transition hover:border-amber-500/50 hover:text-amber-400"
+            >
+              Details
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>
