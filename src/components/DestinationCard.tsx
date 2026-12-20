@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Calendar, MapPin, Scale, Star } from 'lucide-react';
 import type { Destination } from '../types/travel';
 import { useTravel } from '../context/TravelContext';
+import { useSound } from '../context/SoundContext';
 import { DestinationImage } from './DestinationImage';
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 
 export const DestinationCard: React.FC<Props> = ({ destination }) => {
   const { compareList, toggleCompare, openBookingModal } = useTravel();
+  const { playSound } = useSound();
   const isCompared = compareList.some((d) => d.id === destination.id);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
@@ -34,6 +36,7 @@ export const DestinationCard: React.FC<Props> = ({ destination }) => {
     <div className="perspective-1000 h-full">
       <div
         ref={cardRef}
+        onMouseEnter={() => playSound('cardHover')}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{
@@ -42,7 +45,7 @@ export const DestinationCard: React.FC<Props> = ({ destination }) => {
             : 'rotateX(0deg) rotateY(0deg) translateY(0px)',
           transition: tilt.active ? 'transform 120ms ease-out' : 'transform 450ms cubic-bezier(0.22,1,0.36,1)',
         }}
-        className="preserve-3d card-3d-shadow group relative flex h-full flex-col overflow-hidden rounded-2xl bg-[#12151c]"
+        className="preserve-3d card-3d-shadow group relative flex h-full flex-col overflow-hidden rounded-xl bg-[#111111]"
       >
         {/* Dynamic 3D Specular Light Glare */}
         <div
@@ -53,7 +56,7 @@ export const DestinationCard: React.FC<Props> = ({ destination }) => {
         />
 
         {/* Image Container */}
-        <div className="relative h-56 w-full overflow-hidden bg-slate-900">
+        <div className="relative h-56 w-full overflow-hidden bg-black">
           <DestinationImage
             src={destination.image}
             alt={`${destination.name} - ${destination.state}`}
@@ -61,7 +64,7 @@ export const DestinationCard: React.FC<Props> = ({ destination }) => {
             stateName={destination.state}
             className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12151c] via-black/25 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111111] via-black/25 to-transparent" />
 
           {/* Top Floating Badges */}
           <div className="translate-z-6 absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
@@ -116,7 +119,7 @@ export const DestinationCard: React.FC<Props> = ({ destination }) => {
           </p>
 
           {/* Glass Pricing Panel */}
-          <div className="mt-auto grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-[#0b0d12]/90 p-3 backdrop-blur-md">
+          <div className="mt-auto grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-[#080808] p-3">
             <div>
               <p className="text-[10px] uppercase tracking-wider text-slate-400">
                 Tour Booking
@@ -141,8 +144,11 @@ export const DestinationCard: React.FC<Props> = ({ destination }) => {
           <div className="mt-4 flex items-center gap-2">
             <button
               type="button"
-              onClick={() => openBookingModal(destination, 'Full Tour Booking')}
-              className="flex-1 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 px-3 py-2.5 text-xs font-extrabold text-black shadow-lg shadow-amber-500/20 transition hover:brightness-110"
+              onClick={() => {
+                playSound('click');
+                openBookingModal(destination, 'Full Tour Booking');
+              }}
+              className="flex-1 rounded-full bg-[#FF9800] px-3 py-2.5 text-xs font-bold text-black transition hover:bg-[#ffa726]"
             >
               Book / Plan Trip
             </button>

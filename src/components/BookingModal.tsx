@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
+  AlertCircle,
+  ArrowRight,
   BedDouble,
   Calendar,
   Car,
-  CheckCircle2,
   Compass,
   Hotel,
   Sparkles,
@@ -12,7 +14,8 @@ import {
   X,
 } from 'lucide-react';
 import { useTravel } from '../context/TravelContext';
-import type { BookingRecord, RoomType, TravellerType } from '../types/travel';
+import { useSound } from '../context/SoundContext';
+import type { RoomType, TravellerType } from '../types/travel';
 
 const ROOM_TYPES: { label: RoomType; addonPerNight: number }[] = [
   { label: 'Standard Room', addonPerNight: 0 },
@@ -26,6 +29,8 @@ const TRAVELLER_TYPES: TravellerType[] = ['Family', 'Couple', 'Group', 'Solo'];
 
 export const BookingModal: React.FC = () => {
   const { bookingModal, closeBookingModal, addBooking } = useTravel();
+  const { playSound } = useSound();
+  const navigate = useNavigate();
   const dest = bookingModal.destination;
 
   const [mode, setMode] = useState<'Full Tour Booking' | 'Custom Trip Planning'>('Full Tour Booking');
@@ -42,7 +47,7 @@ export const BookingModal: React.FC = () => {
   const [customerEmail, setCustomerEmail] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [specialRequests, setSpecialRequests] = useState('');
-  const [confirmedBooking, setConfirmedBooking] = useState<BookingRecord | null>(null);
+  const [formError, setFormError] = useState('');
 
   useEffect(() => {
     if (dest) {
@@ -50,7 +55,7 @@ export const BookingModal: React.FC = () => {
       setDurationDays(dest.durationDays);
       setHotelId(dest.hotelOptions[1]?.id || dest.hotelOptions[0]?.id || 'comfort-3');
       setTransportId(dest.transportOptions[1]?.id || dest.transportOptions[0]?.id || 'volvo-coach');
-      setConfirmedBooking(null);
+      setFormError('');
     }
   }, [dest, bookingModal.initialMode]);
 
@@ -99,15 +104,30 @@ export const BookingModal: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!customerName.trim() || !customerEmail.trim() || !customerPhone.trim() || !travelDate) {
+      setFormError('Please fill in your full name, email address, mobile number, and travel date.');
+      playSound('error');
+      return;
+    }
+    const phoneDigits = customerPhone.replace(/\D/g, '');
+    if (phoneDigits.length < 10) {
+      setFormError('Please enter a valid 10-digit mobile number.');
+      playSound('error');
+      return;
+    }
+
+    setFormError('');
+    playSound('formSubmit');
+
     const record = addBooking({
       mode,
       destinationId: dest.id,
       destinationName: dest.name,
       state: dest.state,
       categoryName: dest.categoryName,
-      customerName: customerName.trim() || 'Guest Traveller',
-      customerEmail: customerEmail.trim() || 'guest@example.com',
-      customerPhone: customerPhone.trim() || '+91 98000 00000',
+      customerName: customerName.trim(),
+      customerEmail: customerEmail.trim(),
+      customerPhone: customerPhone.trim(),
       travelDate,
       durationDays,
       adults,
@@ -120,7 +140,10 @@ export const BookingModal: React.FC = () => {
       specialRequests,
       totalPrice: priceBreakdown.total,
     });
-    setConfirmedBooking(record);
+
+    playSound('bookingConfirm');
+    closeBookingModal();
+    navigate(`/payment/${record.id}`);
   };
 
   return (
@@ -129,10 +152,10 @@ export const BookingModal: React.FC = () => {
         initial={{ opacity: 0, scale: 0.94, y: 24, rotateX: -6 }}
         animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
-        className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-amber-500/35 bg-[#101319]/95 shadow-[0_30px_90px_-15px_rgba(245,158,11,0.28)] backdrop-blur-xl"
+        className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-amber-500/35 bg-[#0d0d0d]/95 shadow-[0_30px_90px_-15px_rgba(245,158,11,0.28)] backdrop-blur-xl"
       >
         {/* Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#101319]/95 px-6 py-4 backdrop-blur-md">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#0d0d0d]/95 px-6 py-4 backdrop-blur-md">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
               Demo Reservation &amp; Trip Planner
@@ -151,67 +174,17 @@ export const BookingModal: React.FC = () => {
           </button>
         </div>
 
-        {confirmedBooking ? (
-          <div className="p-6 sm:p-10 text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400">
-              <CheckCircle2 className="h-9 w-9" />
-            </div>
-            <span className="inline-block rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-400">
-              {confirmedBooking.status}
-            </span>
-            <h3 className="mt-3 text-2xl font-bold text-white">
-              Reservation Saved!
-            </h3>
-            <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">
-              Your sample {confirmedBooking.mode.toLowerCase()} for{' '}
-              <strong className="text-white">{confirmedBooking.destinationName}</strong> has been
-              recorded under demo ID{' '}
-              <span className="font-mono font-bold text-amber-400">{confirmedBooking.id}</span>.
-              You can also view and manage it in the Admin Dashboard.
-            </p>
-
-            <div className="mx-auto mt-6 max-w-lg rounded-2xl border border-white/10 bg-[#0a0c10] p-5 text-left text-sm space-y-2">
-              <div className="flex justify-between">
-                <span className="text-slate-400">Traveller</span>
-                <span className="font-medium text-white">{confirmedBooking.customerName}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Travel Date &amp; Duration</span>
-                <span className="font-medium text-white">
-                  {confirmedBooking.travelDate} ({confirmedBooking.durationDays} Days)
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Group &amp; Rooms</span>
-                <span className="font-medium text-white">
-                  {confirmedBooking.adults} Adults, {confirmedBooking.children} Children •{' '}
-                  {confirmedBooking.roomsCount}x {confirmedBooking.roomType}
-                </span>
-              </div>
-              <div className="flex justify-between border-t border-white/10 pt-2">
-                <span className="font-semibold text-amber-400">Total Sample Price</span>
-                <span className="text-lg font-bold text-amber-400">
-                  ₹{confirmedBooking.totalPrice.toLocaleString('en-IN')}
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <button
-                type="button"
-                onClick={closeBookingModal}
-                className="rounded-xl bg-amber-500 px-6 py-2.5 text-sm font-bold text-black hover:bg-amber-400"
-              >
-                Done
-              </button>
-            </div>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="grid gap-6 p-6 lg:grid-cols-12">
+        <form onSubmit={handleSubmit} className="grid gap-6 p-6 lg:grid-cols-12">
             {/* Left Controls */}
             <div className="space-y-5 lg:col-span-7">
+              {formError && (
+                <div className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs font-semibold text-red-300">
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  <span>{formError}</span>
+                </div>
+              )}
               {/* Mode Toggle */}
-              <div className="grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-[#0a0c10] p-1.5">
+              <div className="grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-[#0a0a0a] p-1.5">
                 <button
                   type="button"
                   onClick={() => setMode('Full Tour Booking')}
@@ -268,7 +241,7 @@ export const BookingModal: React.FC = () => {
                     required
                     value={travelDate}
                     onChange={(e) => setTravelDate(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-[#0a0c10] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#0a0a0a] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -291,7 +264,7 @@ export const BookingModal: React.FC = () => {
                   <select
                     value={travellerType}
                     onChange={(e) => setTravellerType(e.target.value as TravellerType)}
-                    className="w-full rounded-xl border border-white/15 bg-[#0a0c10] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#0a0a0a] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                   >
                     {TRAVELLER_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -315,7 +288,7 @@ export const BookingModal: React.FC = () => {
                     max={20}
                     value={adults}
                     onChange={(e) => setAdults(Math.max(1, Number(e.target.value)))}
-                    className="w-full rounded-xl border border-white/15 bg-[#0a0c10] px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#0a0a0a] px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -328,7 +301,7 @@ export const BookingModal: React.FC = () => {
                     max={15}
                     value={children}
                     onChange={(e) => setChildren(Math.max(0, Number(e.target.value)))}
-                    className="w-full rounded-xl border border-white/15 bg-[#0a0c10] px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#0a0a0a] px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -341,7 +314,7 @@ export const BookingModal: React.FC = () => {
                     max={10}
                     value={roomsCount}
                     onChange={(e) => setRoomsCount(Math.max(1, Number(e.target.value)))}
-                    className="w-full rounded-xl border border-white/15 bg-[#0a0c10] px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#0a0a0a] px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -358,7 +331,7 @@ export const BookingModal: React.FC = () => {
                       <select
                         value={roomType}
                         onChange={(e) => setRoomType(e.target.value as RoomType)}
-                        className="w-full rounded-xl border border-white/15 bg-[#0a0c10] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                        className="w-full rounded-xl border border-white/15 bg-[#0a0a0a] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                       >
                         {ROOM_TYPES.map((r) => (
                           <option key={r.label} value={r.label}>
@@ -375,7 +348,7 @@ export const BookingModal: React.FC = () => {
                       <select
                         value={hotelId}
                         onChange={(e) => setHotelId(e.target.value)}
-                        className="w-full rounded-xl border border-white/15 bg-[#0a0c10] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                        className="w-full rounded-xl border border-white/15 bg-[#0a0a0a] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                       >
                         {dest.hotelOptions.map((h) => (
                           <option key={h.id} value={h.id}>
@@ -394,7 +367,7 @@ export const BookingModal: React.FC = () => {
                     <select
                       value={transportId}
                       onChange={(e) => setTransportId(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-[#0a0c10] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#0a0a0a] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                     >
                       {dest.transportOptions.map((t) => (
                         <option key={t.id} value={t.id}>
@@ -414,7 +387,7 @@ export const BookingModal: React.FC = () => {
                   placeholder="Full Name *"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="rounded-xl border border-white/15 bg-[#0a0c10] px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-[#0a0a0a] px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
                 />
                 <input
                   type="email"
@@ -422,7 +395,7 @@ export const BookingModal: React.FC = () => {
                   placeholder="Email Address *"
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
-                  className="rounded-xl border border-white/15 bg-[#0a0c10] px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-[#0a0a0a] px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
                 />
                 <input
                   type="tel"
@@ -430,7 +403,7 @@ export const BookingModal: React.FC = () => {
                   placeholder="Phone (+91) *"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  className="rounded-xl border border-white/15 bg-[#0a0c10] px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
+                  className="rounded-xl border border-white/15 bg-[#0a0a0a] px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
                 />
               </div>
 
@@ -439,12 +412,12 @@ export const BookingModal: React.FC = () => {
                 placeholder="Special requests (dietary, pickup city, wheelchair access, honeymoon decor...)"
                 value={specialRequests}
                 onChange={(e) => setSpecialRequests(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-[#0a0c10] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-[#0a0a0a] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
               />
             </div>
 
             {/* Right Summary */}
-            <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0a0c10] p-5 lg:col-span-5">
+            <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0a0a0a] p-5 lg:col-span-5">
               <div>
                 <div className="mb-4 flex items-center justify-between">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-white">
@@ -508,15 +481,13 @@ export const BookingModal: React.FC = () => {
 
               <button
                 type="submit"
-                className="mt-6 w-full rounded-xl bg-amber-500 py-3.5 text-sm font-bold text-black shadow-lg shadow-amber-500/20 transition hover:bg-amber-400"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6d28d9] via-[#7c3aed] to-amber-500 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-purple-500/25 transition hover:brightness-110"
               >
-                {mode === 'Full Tour Booking'
-                  ? 'Confirm Demo Tour Booking'
-                  : 'Reserve Custom Trip Plan'}
+                <span>Proceed to Pay Now</span>
+                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </form>
-        )}
       </motion.div>
     </div>
   );

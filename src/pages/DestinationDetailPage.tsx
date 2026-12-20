@@ -45,7 +45,7 @@ export const DestinationDetailPage: React.FC = () => {
 
   if (!destination) {
     return (
-      <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#090a0d] px-4 text-center">
+      <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#050505] px-4 text-center">
         <h1 className="text-2xl font-bold text-white">Destination Not Found</h1>
         <p className="mt-2 text-sm text-slate-400">
           The destination you are looking for is not in our directory.
@@ -92,7 +92,7 @@ export const DestinationDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#090a0d] pb-20">
+    <div className="min-h-screen bg-[#050505] pb-20">
       {/* Full-Screen Cinematic Hero Banner (Uses separate bannerImage) */}
       <div className="relative h-[440px] w-full overflow-hidden sm:h-[520px]">
         <DestinationImage
@@ -103,7 +103,7 @@ export const DestinationDetailPage: React.FC = () => {
           loading="eager"
           className="h-full w-full object-cover"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090a0d] via-black/55 to-black/30" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-black/55 to-black/30" />
 
         <div className="absolute inset-0 mx-auto flex max-w-7xl flex-col justify-between px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
@@ -167,7 +167,7 @@ export const DestinationDetailPage: React.FC = () => {
         {/* Left Column */}
         <div className="space-y-8 lg:col-span-8">
           {/* Interactive 3D Photo Carousel */}
-          <section className="rounded-2xl border border-white/10 bg-[#12151c] p-5">
+          <section className="rounded-2xl border border-white/10 bg-[#111111] p-5">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-white">3D Destination Gallery</h2>
               <div className="flex items-center gap-2">
@@ -236,7 +236,7 @@ export const DestinationDetailPage: React.FC = () => {
           </section>
 
           {/* Overview & Things to Do */}
-          <section className="rounded-2xl border border-white/10 bg-[#12151c] p-6">
+          <section className="rounded-2xl border border-white/10 bg-[#111111] p-6">
             <h2 className="text-xl font-bold text-white">Overview &amp; Attractions</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
               {destination.description}
@@ -245,7 +245,7 @@ export const DestinationDetailPage: React.FC = () => {
               {destination.highlights.map((h) => (
                 <div
                   key={h}
-                  className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#0a0c10] p-3 text-xs text-slate-200"
+                  className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#0a0a0a] p-3 text-xs text-slate-200"
                 >
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
                   <span>{h}</span>
@@ -255,7 +255,7 @@ export const DestinationDetailPage: React.FC = () => {
           </section>
 
           {/* Day-by-Day Itinerary */}
-          <section className="rounded-2xl border border-white/10 bg-[#12151c] p-6">
+          <section className="rounded-2xl border border-white/10 bg-[#111111] p-6">
             <h2 className="text-xl font-bold text-white">
               Suggested {destination.durationDays}-Day Itinerary
             </h2>
@@ -263,7 +263,7 @@ export const DestinationDetailPage: React.FC = () => {
               {destination.itinerary.map((item) => (
                 <div
                   key={item.day}
-                  className="relative rounded-xl border border-white/10 bg-[#0a0c10] p-4 pl-5"
+                  className="relative rounded-xl border border-white/10 bg-[#0a0a0a] p-4 pl-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-md bg-amber-500/15 px-2.5 py-0.5 text-xs font-bold text-amber-400">
@@ -280,7 +280,7 @@ export const DestinationDetailPage: React.FC = () => {
 
           {/* Hotel & Transport Options */}
           <section className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-[#12151c] p-6">
+            <div className="rounded-2xl border border-white/10 bg-[#111111] p-6">
               <h2 className="flex items-center gap-2 text-lg font-bold text-white">
                 <Hotel className="h-5 w-5 text-amber-400" />
                 Hotels &amp; Accommodation
@@ -289,7 +289,7 @@ export const DestinationDetailPage: React.FC = () => {
                 {destination.hotelOptions.map((h) => (
                   <div
                     key={h.id}
-                    className="rounded-xl border border-white/10 bg-[#0a0c10] p-3.5"
+                    className="rounded-xl border border-white/10 bg-[#0a0a0a] p-3.5"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-bold text-white">{h.name}</span>
@@ -315,7 +315,7 @@ export const DestinationDetailPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-[#12151c] p-6">
+            <div className="rounded-2xl border border-white/10 bg-[#111111] p-6">
               <h2 className="flex items-center gap-2 text-lg font-bold text-white">
                 <Car className="h-5 w-5 text-amber-400" />
                 Transportation Options
@@ -324,7 +324,7 @@ export const DestinationDetailPage: React.FC = () => {
                 {destination.transportOptions.map((t) => (
                   <div
                     key={t.id}
-                    className="rounded-xl border border-white/10 bg-[#0a0c10] p-3.5"
+                    className="rounded-xl border border-white/10 bg-[#0a0a0a] p-3.5"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-bold text-white">{t.mode}</span>
@@ -342,12 +342,12 @@ export const DestinationDetailPage: React.FC = () => {
           </section>
 
           {/* Interactive Location Map */}
-          <section className="rounded-2xl border border-white/10 bg-[#12151c] p-6">
+          <section className="rounded-2xl border border-white/10 bg-[#111111] p-6">
             <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-white">
               <MapPin className="h-5 w-5 text-amber-400" />
               Location Map — {destination.name}, {destination.state}
             </h2>
-            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0a0c10]">
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a]">
               <iframe
                 title={`Map of ${destination.name}`}
                 src={`https://www.google.com/maps?q=${encodeURIComponent(
@@ -360,11 +360,11 @@ export const DestinationDetailPage: React.FC = () => {
           </section>
 
           {/* Reviews & Write Review */}
-          <section className="rounded-2xl border border-white/10 bg-[#12151c] p-6">
+          <section className="rounded-2xl border border-white/10 bg-[#111111] p-6">
             <h2 className="text-xl font-bold text-white">Traveller Reviews (Demo)</h2>
             <div className="mt-4 space-y-3">
               {(destReviews.length > 0 ? destReviews : reviews.slice(0, 2)).map((rev) => (
-                <div key={rev.id} className="rounded-xl border border-white/10 bg-[#0a0c10] p-4">
+                <div key={rev.id} className="rounded-xl border border-white/10 bg-[#0a0a0a] p-4">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-bold text-white">{rev.title}</span>
                     <span className="flex items-center gap-1 text-xs font-bold text-amber-400">
@@ -382,7 +382,7 @@ export const DestinationDetailPage: React.FC = () => {
 
             <form
               onSubmit={handleReviewSubmit}
-              className="mt-6 space-y-3 rounded-xl border border-white/10 bg-[#0a0c10] p-4"
+              className="mt-6 space-y-3 rounded-xl border border-white/10 bg-[#0a0a0a] p-4"
             >
               <h3 className="text-sm font-bold text-white">Leave a Review</h3>
               <div className="grid gap-3 sm:grid-cols-3">
@@ -392,19 +392,19 @@ export const DestinationDetailPage: React.FC = () => {
                   placeholder="Your Name"
                   value={revAuthor}
                   onChange={(e) => setRevAuthor(e.target.value)}
-                  className="rounded-lg border border-white/15 bg-[#12151c] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
+                  className="rounded-lg border border-white/15 bg-[#111111] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
                 />
                 <input
                   type="text"
                   placeholder="City (e.g. Mumbai)"
                   value={revCity}
                   onChange={(e) => setRevCity(e.target.value)}
-                  className="rounded-lg border border-white/15 bg-[#12151c] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
+                  className="rounded-lg border border-white/15 bg-[#111111] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
                 />
                 <select
                   value={revRating}
                   onChange={(e) => setRevRating(Number(e.target.value))}
-                  className="rounded-lg border border-white/15 bg-[#12151c] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
+                  className="rounded-lg border border-white/15 bg-[#111111] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
                 >
                   <option value={5}>5 ★ Excellent</option>
                   <option value={4.5}>4.5 ★ Great</option>
@@ -417,12 +417,12 @@ export const DestinationDetailPage: React.FC = () => {
                   placeholder="Review Headline"
                   value={revTitle}
                   onChange={(e) => setRevTitle(e.target.value)}
-                  className="rounded-lg border border-white/15 bg-[#12151c] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
+                  className="rounded-lg border border-white/15 bg-[#111111] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
                 />
                 <select
                   value={revType}
                   onChange={(e) => setRevType(e.target.value as TravellerType)}
-                  className="rounded-lg border border-white/15 bg-[#12151c] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
+                  className="rounded-lg border border-white/15 bg-[#111111] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
                 >
                   <option value="Family">Family</option>
                   <option value="Couple">Couple</option>
@@ -436,7 +436,7 @@ export const DestinationDetailPage: React.FC = () => {
                 placeholder="Share your experience..."
                 value={revComment}
                 onChange={(e) => setRevComment(e.target.value)}
-                className="w-full rounded-lg border border-white/15 bg-[#12151c] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
+                className="w-full rounded-lg border border-white/15 bg-[#111111] px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
               />
               <div className="flex items-center justify-between">
                 <button
@@ -457,7 +457,7 @@ export const DestinationDetailPage: React.FC = () => {
 
         {/* Right Sticky Booking / Planning Card */}
         <div className="lg:col-span-4">
-          <div className="sticky top-24 space-y-5 rounded-3xl border border-amber-500/35 bg-[#12151c] p-6 shadow-2xl">
+          <div className="sticky top-24 space-y-5 rounded-3xl border border-amber-500/35 bg-[#111111] p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
                 Sample Package Pricing
@@ -468,7 +468,7 @@ export const DestinationDetailPage: React.FC = () => {
             </div>
 
             {/* Option 1: Full Tour Booking */}
-            <div className="rounded-2xl border border-white/10 bg-[#0a0c10] p-4">
+            <div className="rounded-2xl border border-white/10 bg-[#0a0a0a] p-4">
               <p className="text-xs font-semibold text-slate-400">Option 1: Full Tour Booking</p>
               <p className="mt-1 text-3xl font-extrabold text-white">
                 ₹{destination.bookingPrice.toLocaleString('en-IN')}

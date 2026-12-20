@@ -7,7 +7,7 @@ export const ComparePage: React.FC = () => {
   const { compareList, toggleCompare, clearCompare, openBookingModal, destinations } = useTravel();
 
   return (
-    <div className="min-h-screen bg-[#090a0d] py-10">
+    <div className="min-h-screen bg-[#050505] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -31,7 +31,7 @@ export const ComparePage: React.FC = () => {
         </div>
 
         {compareList.length === 0 ? (
-          <div className="rounded-3xl border border-white/10 bg-[#12151c] p-12 text-center">
+          <div className="rounded-3xl border border-white/10 bg-[#111111] p-12 text-center">
             <Scale className="mx-auto h-10 w-10 text-amber-400" />
             <h2 className="mt-4 text-xl font-bold text-white">No Destinations Selected Yet</h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">
@@ -61,7 +61,7 @@ export const ComparePage: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#12151c]">
+          <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#111111]">
             <table className="w-full min-w-[680px] text-left text-sm">
               <thead>
                 <tr className="border-b border-white/10">

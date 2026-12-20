@@ -88,6 +88,11 @@ export interface Destination {
   active?: boolean;
 }
 
+export type PaymentStatus =
+  | 'Awaiting Payment'
+  | 'Pending Verification'
+  | 'Verified & Paid';
+
 export interface BookingRecord {
   id: string;
   mode: 'Full Tour Booking' | 'Custom Trip Planning';
@@ -110,7 +115,37 @@ export interface BookingRecord {
   specialRequests?: string;
   totalPrice: number;
   status: 'Confirmed (Demo)' | 'Pending Review (Demo)' | 'Planning In Progress (Demo)';
+  paymentStatus?: PaymentStatus;
+  utrNumber?: string;
+  receiptNumber?: string;
+  paymentSubmittedAt?: string;
+  verifiedAt?: string;
   createdAt: string;
+}
+
+export interface PaymentRecord {
+  id: string;
+  booking_id: string;
+  user_id: string | null;
+  customer_name: string;
+  customer_email: string;
+  customer_mobile: string;
+  destination: string;
+  travel_date: string;
+  number_of_persons: number;
+  amount: number;
+  currency: string;
+  payment_gateway: string;
+  payment_method: string | null;
+  gateway_order_id: string | null;
+  gateway_transaction_id: string | null;
+  utr_reference: string | null;
+  payment_status: 'PENDING' | 'PAID' | 'FAILED';
+  verification_status: 'UNVERIFIED' | 'VERIFIED' | 'FAILED';
+  receipt_number: string | null;
+  receipt_url: string | null;
+  created_at: string;
+  paid_at: string | null;
 }
 
 export interface ReviewRecord {

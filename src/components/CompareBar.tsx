@@ -9,7 +9,7 @@ export const CompareBar: React.FC = () => {
   if (compareList.length === 0) return null;
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-40 w-[94%] max-w-3xl -translate-x-1/2 rounded-2xl border border-amber-500/40 bg-[#12151d]/95 p-3 shadow-2xl shadow-black/80 backdrop-blur-xl">
+    <div className="fixed bottom-4 left-1/2 z-40 w-[94%] max-w-3xl -translate-x-1/2 rounded-2xl border border-amber-500/40 bg-[#111111]/95 p-3 shadow-2xl shadow-black/80 backdrop-blur-xl">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <span className="flex items-center gap-1.5 text-xs font-bold text-amber-400">

@@ -31,7 +31,7 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#090a0d] py-12">
+    <div className="min-h-screen bg-[#050505] py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10">
           <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
@@ -49,7 +49,7 @@ export const ContactPage: React.FC = () => {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Contact Info */}
           <div className="space-y-5 lg:col-span-5">
-            <div className="rounded-3xl border border-white/10 bg-[#12151c] p-6 space-y-5">
+            <div className="rounded-3xl border border-white/10 bg-[#111111] p-6 space-y-5">
               <div className="flex items-start gap-3.5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
                   <MapPin className="h-5 w-5" />
@@ -83,7 +83,7 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {/* Enquiry Form */}
-          <div className="rounded-3xl border border-white/10 bg-[#12151c] p-6 sm:p-8 lg:col-span-7">
+          <div className="rounded-3xl border border-white/10 bg-[#111111] p-6 sm:p-8 lg:col-span-7">
             {submitted ? (
               <div className="py-10 text-center">
                 <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
@@ -112,7 +112,7 @@ export const ContactPage: React.FC = () => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Kunal Deshpande"
-                      className="w-full rounded-xl border border-white/15 bg-[#090a0d] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#050505] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -125,7 +125,7 @@ export const ContactPage: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-xl border border-white/15 bg-[#090a0d] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#050505] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -141,7 +141,7 @@ export const ContactPage: React.FC = () => {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 98..."
-                      className="w-full rounded-xl border border-white/15 bg-[#090a0d] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#050505] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -152,7 +152,7 @@ export const ContactPage: React.FC = () => {
                       type="text"
                       value={destinationInterest}
                       onChange={(e) => setDestinationInterest(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-[#090a0d] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#050505] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -162,7 +162,7 @@ export const ContactPage: React.FC = () => {
                     <select
                       value={travellerType}
                       onChange={(e) => setTravellerType(e.target.value as TravellerType)}
-                      className="w-full rounded-xl border border-white/15 bg-[#090a0d] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#050505] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                     >
                       <option value="Family">Family</option>
                       <option value="Couple">Couple</option>
@@ -182,7 +182,7 @@ export const ContactPage: React.FC = () => {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell us your preferred dates, number of travellers, budget, or custom requests..."
-                    className="w-full rounded-xl border border-white/15 bg-[#090a0d] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#050505] px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                   />
                 </div>
 

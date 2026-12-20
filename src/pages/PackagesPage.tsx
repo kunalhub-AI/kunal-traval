@@ -37,7 +37,7 @@ export const PackagesPage: React.FC = () => {
   }, [destinations, pkgType, travellerType]);
 
   return (
-    <div className="min-h-screen bg-[#090a0d] py-10">
+    <div className="min-h-screen bg-[#050505] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
@@ -70,7 +70,7 @@ export const PackagesPage: React.FC = () => {
               className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${
                 travellerType === item.type
                   ? 'border-amber-500 bg-amber-500/15 text-white'
-                  : 'border-white/10 bg-[#12151c] text-slate-300 hover:border-amber-500/40'
+                  : 'border-white/10 bg-[#111111] text-slate-300 hover:border-amber-500/40'
               }`}
             >
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
@@ -96,7 +96,7 @@ export const PackagesPage: React.FC = () => {
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
               !pkgType
                 ? 'bg-amber-500 text-black'
-                : 'border border-white/15 bg-[#12151c] text-slate-300 hover:border-amber-500/50'
+                : 'border border-white/15 bg-[#111111] text-slate-300 hover:border-amber-500/50'
             }`}
           >
             All Themes
@@ -109,7 +109,7 @@ export const PackagesPage: React.FC = () => {
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 pkgType === t
                   ? 'bg-amber-500 text-black'
-                  : 'border border-white/15 bg-[#12151c] text-slate-300 hover:border-amber-500/50'
+                  : 'border border-white/15 bg-[#111111] text-slate-300 hover:border-amber-500/50'
               }`}
             >
               {t}

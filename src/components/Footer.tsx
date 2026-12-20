@@ -1,44 +1,36 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-white/10 bg-[#07080b] pt-16 pb-10 text-slate-400">
+    <footer className="border-t border-white/10 bg-[#050505] pt-16 text-neutral-400 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
-          <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400">
-                <Compass className="h-5 w-5" />
-              </div>
-              <span className="text-xl font-bold text-white">
-                Kunal&apos;s <span className="text-amber-500">Travel</span>
-              </span>
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+          {/* Brand Column */}
+          <div className="space-y-4 lg:col-span-2">
+            <Link to="/" className="inline-block text-2xl font-bold tracking-tight text-white">
+              Kunal&apos;s <span className="text-[#FF9800]">Travel</span>
             </Link>
-            <p className="text-sm leading-relaxed text-slate-400">
-              Curating unforgettable Indian journeys across 150+ iconic destinations — from Himalayan
-              treks and sacred Jyotirlingas to royal Rajasthan palaces and Konkan beaches.
+            <p className="max-w-sm text-sm leading-relaxed text-neutral-400">
+              Private and curated journeys to India&apos;s most remarkable mountains, temples,
+              beaches, waterfalls, forts, and royal heritage — designed with care and guided by
+              local experts.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-300">
-              <ShieldCheck className="h-4 w-4 shrink-0" />
-              <span>Demo Platform • Sample Pricing &amp; Demo Bookings</span>
-            </div>
           </div>
 
-          {/* Categories */}
+          {/* Top Categories */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
-              Top Categories
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-white">
+              Destinations
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm">
               {CATEGORIES.slice(0, 6).map((cat) => (
                 <li key={cat.id}>
                   <Link
                     to={`/destinations?category=${cat.id}`}
-                    className="transition hover:text-amber-400"
+                    className="transition hover:text-[#FF9800]"
                   >
                     {cat.shortName}
                   </Link>
@@ -47,69 +39,82 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* More Categories & Links */}
+          {/* Services & Links */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
-              Explore &amp; Plan
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-white">
+              Services
             </h3>
-            <ul className="space-y-2 text-sm">
-              {CATEGORIES.slice(6).map((cat) => (
-                <li key={cat.id}>
-                  <Link
-                    to={`/destinations?category=${cat.id}`}
-                    className="transition hover:text-amber-400"
-                  >
-                    {cat.shortName}
-                  </Link>
-                </li>
-              ))}
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/planner" className="transition hover:text-amber-400">
+                <Link to="/destinations" className="transition hover:text-[#FF9800]">
+                  All 140 Destinations
+                </Link>
+              </li>
+              <li>
+                <Link to="/packages" className="transition hover:text-[#FF9800]">
+                  Tour Packages
+                </Link>
+              </li>
+              <li>
+                <Link to="/planner" className="transition hover:text-[#FF9800]">
                   Custom Trip Planner
                 </Link>
               </li>
               <li>
-                <Link to="/admin" className="transition hover:text-amber-400">
-                  Admin Dashboard (Demo)
+                <Link to="/compare" className="transition hover:text-[#FF9800]">
+                  Compare Packages
+                </Link>
+              </li>
+              <li>
+                <Link to="/admin" className="transition hover:text-[#FF9800]">
+                  Admin &amp; Business Info
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="transition hover:text-[#FF9800]">
+                  Contact Us
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Contact Us */}
           <div className="space-y-3 text-sm">
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
-              India Travel Desk
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-white">
+              Contact Us
             </h3>
-            <p className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
-              <span>MG Road, Pune &amp; Mumbai Travel Lounge, Maharashtra, India</span>
-            </p>
-            <p className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 shrink-0 text-amber-500" />
-              <span>+91 98200 00123 (Demo Support)</span>
-            </p>
-            <p className="flex items-center gap-2.5">
-              <Mail className="h-4 w-4 shrink-0 text-amber-500" />
-              <span>concierge@kunalstravel.in</span>
+            <a
+              href="mailto:royalcinematic30@gmail.com"
+              className="flex items-center gap-2 text-neutral-300 transition hover:text-[#FF9800]"
+            >
+              <Mail className="h-4 w-4 shrink-0 text-[#FF9800]" />
+              <span className="truncate">royalcinematic30@gmail.com</span>
+            </a>
+            <a
+              href="tel:+919921139862"
+              className="flex items-center gap-2 text-neutral-300 transition hover:text-[#FF9800]"
+            >
+              <Phone className="h-4 w-4 shrink-0 text-[#FF9800]" />
+              <span>+91 9921139862</span>
+            </a>
+            <p className="flex items-start gap-2 text-neutral-400">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9800]" />
+              <span>Kunal Bhange • Maharashtra, India</span>
             </p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} Kunal&apos;s Travel. All sample prices and bookings are demonstration data.</p>
-          <div className="flex gap-5">
-            <Link to="/destinations" className="hover:text-amber-400">
-              150+ Destinations
-            </Link>
-            <Link to="/packages" className="hover:text-amber-400">
-              Tour Packages
-            </Link>
-            <Link to="/contact" className="hover:text-amber-400">
-              Enquire Now
-            </Link>
-          </div>
+        {/* Copyright Row */}
+        <div className="mt-14 border-t border-white/10 pt-6 text-center text-xs text-neutral-500">
+          © {new Date().getFullYear()} <span className="text-[#FF9800]">Kunal&apos;s Travel</span>. All Rights Reserved.
         </div>
+      </div>
+
+      {/* Signature Giant Bottom Wordmark matching Civilization City reference */}
+      <div className="mt-6 select-none overflow-hidden px-2 text-center leading-none">
+        <p className="footer-giant-wordmark text-[11vw] font-extrabold tracking-tight uppercase sm:text-[10vw] lg:text-[9.2vw]">
+          KUNAL&apos;S TRAVEL
+        </p>
       </div>
     </footer>
   );

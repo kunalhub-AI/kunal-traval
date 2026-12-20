@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { TravelProvider } from './context/TravelContext';
+import { SoundProvider } from './context/SoundContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
 import { CompareBar } from './components/CompareBar';
-import { CinematicLoader3D } from './components/CinematicLoader3D';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomePage } from './pages/HomePage';
 import { DestinationsPage } from './pages/DestinationsPage';
@@ -15,6 +16,7 @@ import { PlannerPage } from './pages/PlannerPage';
 import { ComparePage } from './pages/ComparePage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { ContactPage } from './pages/ContactPage';
+import { PaymentPage } from './pages/PaymentPage';
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -24,33 +26,54 @@ const ScrollToTop: React.FC = () => {
   return null;
 };
 
+const AnimatedRoutes: React.FC = () => {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -10 }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
+        className="flex-1"
+      >
+        <Routes location={location}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/destinations" element={<DestinationsPage />} />
+          <Route path="/destinations/:id" element={<DestinationDetailPage />} />
+          <Route path="/packages" element={<PackagesPage />} />
+          <Route path="/planner" element={<PlannerPage />} />
+          <Route path="/compare" element={<ComparePage />} />
+          <Route path="/payment/:bookingId" element={<PaymentPage />} />
+          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </motion.div>
+    </AnimatePresence>
+  );
+};
+
 export function App() {
   return (
     <ErrorBoundary>
-      <TravelProvider>
-        <BrowserRouter>
-          <ScrollToTop />
-          <CinematicLoader3D />
-          <div className="flex min-h-screen flex-col bg-[#090a0d] text-slate-100">
-            <Navbar />
-            <main className="flex-1">
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/destinations" element={<DestinationsPage />} />
-                <Route path="/destinations/:id" element={<DestinationDetailPage />} />
-                <Route path="/packages" element={<PackagesPage />} />
-                <Route path="/planner" element={<PlannerPage />} />
-                <Route path="/compare" element={<ComparePage />} />
-                <Route path="/admin" element={<AdminDashboardPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-              </Routes>
-            </main>
-            <Footer />
-            <CompareBar />
-            <BookingModal />
-          </div>
-        </BrowserRouter>
-      </TravelProvider>
+      <SoundProvider>
+        <TravelProvider>
+          <BrowserRouter>
+            <ScrollToTop />
+            <div className="flex min-h-screen flex-col bg-[#050505] text-white">
+              <Navbar />
+              <main className="flex flex-1 flex-col">
+                <AnimatedRoutes />
+              </main>
+              <Footer />
+              <CompareBar />
+              <BookingModal />
+            </div>
+          </BrowserRouter>
+        </TravelProvider>
+      </SoundProvider>
     </ErrorBoundary>
   );
 }

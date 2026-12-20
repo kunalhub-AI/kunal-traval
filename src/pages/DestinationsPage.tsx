@@ -62,7 +62,7 @@ export const DestinationsPage: React.FC = () => {
   const activeCategoryMeta = CATEGORIES.find((c) => c.id === selectedCategory);
 
   return (
-    <div className="min-h-screen bg-[#090a0d] py-10">
+    <div className="min-h-screen bg-[#050505] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -95,7 +95,7 @@ export const DestinationsPage: React.FC = () => {
             className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
               !selectedCategory
                 ? 'bg-amber-500 text-black'
-                : 'border border-white/15 bg-[#12151c] text-slate-300 hover:border-amber-500/50'
+                : 'border border-white/15 bg-[#111111] text-slate-300 hover:border-amber-500/50'
             }`}
           >
             All ({destinations.filter((d) => d.active !== false).length})
@@ -111,7 +111,7 @@ export const DestinationsPage: React.FC = () => {
               className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
                 selectedCategory === cat.id
                   ? 'bg-amber-500 text-black'
-                  : 'border border-white/15 bg-[#12151c] text-slate-300 hover:border-amber-500/50'
+                  : 'border border-white/15 bg-[#111111] text-slate-300 hover:border-amber-500/50'
               }`}
             >
               {cat.shortName}
@@ -120,8 +120,8 @@ export const DestinationsPage: React.FC = () => {
         </div>
 
         {/* Filter Bar */}
-        <div className="mb-8 grid gap-3 rounded-2xl border border-white/10 bg-[#12151c] p-4 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#090a0d] px-3 py-2 lg:col-span-2">
+        <div className="mb-8 grid gap-3 rounded-2xl border border-white/10 bg-[#111111] p-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#050505] px-3 py-2 lg:col-span-2">
             <Search className="h-4 w-4 text-amber-400" />
             <input
               type="text"
@@ -132,34 +132,34 @@ export const DestinationsPage: React.FC = () => {
             />
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#090a0d] px-3 py-2">
+          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#050505] px-3 py-2">
             <Filter className="h-4 w-4 text-amber-400 shrink-0" />
             <select
               value={selectedState}
               onChange={(e) => setSelectedState(e.target.value)}
               className="w-full bg-transparent text-sm text-slate-200 focus:outline-none"
             >
-              <option value="" className="bg-[#090a0d]">All States / UTs</option>
+              <option value="" className="bg-[#050505]">All States / UTs</option>
               {ALL_STATES.map((st) => (
-                <option key={st} value={st} className="bg-[#090a0d]">
+                <option key={st} value={st} className="bg-[#050505]">
                   {st}
                 </option>
               ))}
             </select>
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#090a0d] px-3 py-2">
+          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#050505] px-3 py-2">
             <SlidersHorizontal className="h-4 w-4 text-amber-400 shrink-0" />
             <select
               value={selectedTraveller}
               onChange={(e) => setSelectedTraveller(e.target.value as TravellerType | '')}
               className="w-full bg-transparent text-sm text-slate-200 focus:outline-none"
             >
-              <option value="" className="bg-[#090a0d]">All Traveller Types</option>
-              <option value="Family" className="bg-[#090a0d]">Family</option>
-              <option value="Couple" className="bg-[#090a0d]">Couple</option>
-              <option value="Group" className="bg-[#090a0d]">Group</option>
-              <option value="Solo" className="bg-[#090a0d]">Solo</option>
+              <option value="" className="bg-[#050505]">All Traveller Types</option>
+              <option value="Family" className="bg-[#050505]">Family</option>
+              <option value="Couple" className="bg-[#050505]">Couple</option>
+              <option value="Group" className="bg-[#050505]">Group</option>
+              <option value="Solo" className="bg-[#050505]">Solo</option>
             </select>
           </div>
 
@@ -167,7 +167,7 @@ export const DestinationsPage: React.FC = () => {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-              className="w-full rounded-xl border border-white/10 bg-[#090a0d] px-3 py-2.5 text-sm text-slate-200 focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-[#050505] px-3 py-2.5 text-sm text-slate-200 focus:outline-none"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -178,7 +178,7 @@ export const DestinationsPage: React.FC = () => {
               type="button"
               onClick={resetFilters}
               title="Reset filters"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#090a0d] text-slate-300 hover:border-amber-500 hover:text-amber-400"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#050505] text-slate-300 hover:border-amber-500 hover:text-amber-400"
             >
               <RotateCcw className="h-4 w-4" />
             </button>
@@ -187,7 +187,7 @@ export const DestinationsPage: React.FC = () => {
 
         {/* Results Grid */}
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-white/10 bg-[#12151c] p-12 text-center">
+          <div className="rounded-2xl border border-white/10 bg-[#111111] p-12 text-center">
             <p className="text-lg font-semibold text-white">No destinations matched your filter.</p>
             <p className="mt-1 text-sm text-slate-400">
               Try clearing your search query or selecting another Indian state.

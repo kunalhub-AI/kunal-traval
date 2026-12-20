@@ -25,7 +25,7 @@ export const PlannerPage: React.FC = () => {
   }, [selectedDest, days, adults, children]);
 
   return (
-    <div className="min-h-screen bg-[#090a0d] py-10">
+    <div className="min-h-screen bg-[#050505] py-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
@@ -42,7 +42,7 @@ export const PlannerPage: React.FC = () => {
 
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Builder Form */}
-          <div className="space-y-6 rounded-3xl border border-white/10 bg-[#12151c] p-6 lg:col-span-7">
+          <div className="space-y-6 rounded-3xl border border-white/10 bg-[#111111] p-6 lg:col-span-7">
             <div>
               <label className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
                 <Compass className="h-4 w-4" />
@@ -55,7 +55,7 @@ export const PlannerPage: React.FC = () => {
                   const found = destinations.find((d) => d.id === e.target.value);
                   if (found) setDays(found.durationDays);
                 }}
-                className="w-full rounded-xl border border-white/15 bg-[#090a0d] px-4 py-3 text-sm text-white focus:border-amber-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-[#050505] px-4 py-3 text-sm text-white focus:border-amber-500 focus:outline-none"
               >
                 {destinations.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -75,7 +75,7 @@ export const PlannerPage: React.FC = () => {
                   type="date"
                   value={travelDate}
                   onChange={(e) => setTravelDate(e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-[#090a0d] px-4 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#050505] px-4 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                 />
               </div>
 
@@ -106,7 +106,7 @@ export const PlannerPage: React.FC = () => {
                   max={20}
                   value={adults}
                   onChange={(e) => setAdults(Math.max(1, Number(e.target.value)))}
-                  className="w-full rounded-xl border border-white/15 bg-[#090a0d] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#050505] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -119,7 +119,7 @@ export const PlannerPage: React.FC = () => {
                   max={15}
                   value={children}
                   onChange={(e) => setChildren(Math.max(0, Number(e.target.value)))}
-                  className="w-full rounded-xl border border-white/15 bg-[#090a0d] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#050505] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -129,7 +129,7 @@ export const PlannerPage: React.FC = () => {
                 <select
                   value={travellerType}
                   onChange={(e) => setTravellerType(e.target.value as TravellerType)}
-                  className="w-full rounded-xl border border-white/15 bg-[#090a0d] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#050505] px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
                 >
                   <option value="Family">Family</option>
                   <option value="Couple">Couple</option>
@@ -146,7 +146,7 @@ export const PlannerPage: React.FC = () => {
               <select
                 value={roomType}
                 onChange={(e) => setRoomType(e.target.value as RoomType)}
-                className="w-full rounded-xl border border-white/15 bg-[#090a0d] px-4 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-[#050505] px-4 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
               >
                 <option value="Standard Room">Standard Room</option>
                 <option value="Deluxe Valley/City View">Deluxe Valley/City View</option>
@@ -159,7 +159,7 @@ export const PlannerPage: React.FC = () => {
 
           {/* Live Preview Card */}
           {selectedDest && (
-            <div className="flex flex-col justify-between rounded-3xl border border-amber-500/35 bg-[#12151c] p-6 lg:col-span-5">
+            <div className="flex flex-col justify-between rounded-3xl border border-amber-500/35 bg-[#111111] p-6 lg:col-span-5">
               <div>
                 <div className="relative mb-5 h-44 overflow-hidden rounded-2xl">
                   <img
@@ -193,7 +193,7 @@ export const PlannerPage: React.FC = () => {
 
                 {/* Separate Price Options */}
                 <div className="mt-6 grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl border border-white/10 bg-[#090a0d] p-4">
+                  <div className="rounded-2xl border border-white/10 bg-[#050505] p-4">
                     <p className="text-[10px] uppercase tracking-wider text-slate-400">
                       Est. Full Booking (Demo)
                     </p>
