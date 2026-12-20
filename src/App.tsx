@@ -60,7 +60,7 @@ export function App() {
     <ErrorBoundary>
       <SoundProvider>
         <TravelProvider>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
             <ScrollToTop />
             <div className="flex min-h-screen flex-col bg-[#050505] text-white">
               <Navbar />
