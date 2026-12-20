@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   AlertCircle,
@@ -15,7 +14,8 @@ import {
 } from 'lucide-react';
 import { useTravel } from '../context/TravelContext';
 import { useSound } from '../context/SoundContext';
-import type { RoomType, TravellerType } from '../types/travel';
+import { PhonePeQrPopup } from './PhonePeQrPopup';
+import type { BookingRecord, RoomType, TravellerType } from '../types/travel';
 
 const ROOM_TYPES: { label: RoomType; addonPerNight: number }[] = [
   { label: 'Standard Room', addonPerNight: 0 },
@@ -30,7 +30,6 @@ const TRAVELLER_TYPES: TravellerType[] = ['Family', 'Couple', 'Group', 'Solo'];
 export const BookingModal: React.FC = () => {
   const { bookingModal, closeBookingModal, addBooking } = useTravel();
   const { playSound } = useSound();
-  const navigate = useNavigate();
   const dest = bookingModal.destination;
 
   const [mode, setMode] = useState<'Full Tour Booking' | 'Custom Trip Planning'>('Full Tour Booking');
@@ -48,6 +47,7 @@ export const BookingModal: React.FC = () => {
   const [customerPhone, setCustomerPhone] = useState('');
   const [specialRequests, setSpecialRequests] = useState('');
   const [formError, setFormError] = useState('');
+  const [qrPopupBooking, setQrPopupBooking] = useState<BookingRecord | null>(null);
 
   useEffect(() => {
     if (dest) {
@@ -100,10 +100,11 @@ export const BookingModal: React.FC = () => {
     };
   }, [dest, mode, durationDays, adults, children, roomsCount, selectedHotel, selectedRoom, selectedTransport]);
 
-  if (!bookingModal.isOpen || !dest) return null;
+  if ((!bookingModal.isOpen || !dest) && !qrPopupBooking) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!dest) return;
     if (!customerName.trim() || !customerEmail.trim() || !customerPhone.trim() || !travelDate) {
       setFormError('Please fill in your full name, email address, mobile number, and travel date.');
       playSound('error');
@@ -141,10 +142,24 @@ export const BookingModal: React.FC = () => {
       totalPrice: priceBreakdown.total,
     });
 
-    playSound('bookingConfirm');
+    playSound('paymentEnter');
     closeBookingModal();
-    navigate(`/payment/${record.id}`);
+    setQrPopupBooking(record);
   };
+
+  if (qrPopupBooking) {
+    return (
+      <PhonePeQrPopup
+        isOpen={true}
+        onClose={() => setQrPopupBooking(null)}
+        bookingId={qrPopupBooking.id}
+        destinationName={qrPopupBooking.destinationName}
+        amount={qrPopupBooking.totalPrice}
+      />
+    );
+  }
+
+  if (!dest) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6">
